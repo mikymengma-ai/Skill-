@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# 编辑器 / IDE
+.cursor/
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Python / Node（如果未来加入脚本）
+__pycache__/
+*.pyc
+node_modules/
+
+# ============ 模板运行时产物（不入版本库）============
+# 这些目录在每个项目里会跑出实际内容，但模板本身只保留空目录结构
+template/生成图/*
+!template/生成图/.gitkeep
+template/日志/*
+!template/日志/.gitkeep
+template/提示词工作台/*
+!template/提示词工作台/.gitkeep
+template/风格参考/*
+!template/风格参考/.gitkeep

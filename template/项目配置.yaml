@@ -1,0 +1,75 @@
+# ============================================================
+# 墨水屏批量生图项目 · 配置模板
+# ============================================================
+# 使用方法：
+#   1. 复制整个 ~/Desktop/墨水屏工作流模板/ 文件夹到新项目目录
+#   2. 修改本文件的参数（尤其是 styles 和 palette）
+#   3. 往 风格参考/ 放入参考图
+#   4. 把项目文件夹路径告诉 Cursor agent，按工作流执行
+# ============================================================
+
+project_name: 墨水屏图库-YYYYQN      # ← 改项目名
+
+# ===== 项目需求文件（每次新建必填）=====
+# 指向项目内的「项目需求.md」，agent 阶段 A 第 0 步会读取
+# 模板：项目需求模板.md（复制后改名为 项目需求.md，只改"变量段"）
+requirement_file: "项目需求.md"
+
+# ===== 流程级参数 =====
+ratio: "9:16"               # 竖屏；可改 16:9 横屏等
+resolution_type: "2k"       # 4.0+ 支持 2k 或 4k
+model_version: "4.6"         # 默认；可升 5.0
+per_style_count: 20          # ← 改这里扩量（当前为试跑值）
+poll_seconds: 90             # 单张轮询上限（秒）
+
+# ===== 项目级可变参数 =====
+
+# 色板约束：空=不限定；填了会自动插入"限定调色板"段
+# 示例（按需取消注释）：
+# palette: ["black", "white"]                              # 黑白屏
+# palette: ["black", "white", "red"]                       # 三色屏（红）
+# palette: ["black", "white", "red", "yellow", "blue", "green"]  # 六色屏
+palette: []                     # ← 本项目不限定色板
+
+# 负面词：客户禁忌词；空=不附加
+negative_prompt: ""             # ← 如有禁忌词填在此
+
+# ===== 风格清单（按需增删）=====
+# 每增一个风格，需要：
+#   - 在 风格参考/ 下建同名子目录，放入 3-5 张参考图
+#   - 在 提示词工作台/ 下建同名子目录（agent 会自动生成特征卡/模板/变化清单）
+#   - 在 生成图/ 下建同名子目录（放成品）
+#   - 在 日志/ 下建同名 .jsonl 文件（agent 自动写）
+styles:
+  - name: "3D卡通"
+    reference_dir: "风格参考/3D卡通"
+    output_dir: "生成图/3D卡通"
+    workbench_dir: "提示词工作台/3D卡通"
+    log_file: "日志/3D卡通-submit.jsonl"
+  - name: "文字签"
+    reference_dir: "风格参考/文字签"
+    output_dir: "生成图/文字签"
+    workbench_dir: "提示词工作台/文字签"
+    log_file: "日志/文字签-submit.jsonl"
+  - name: "极简插画"
+    reference_dir: "风格参考/极简插画"
+    output_dir: "生成图/极简插画"
+    workbench_dir: "提示词工作台/极简插画"
+    log_file: "日志/极简插画-submit.jsonl"
+  - name: "萌宠"
+    reference_dir: "风格参考/萌宠"
+    output_dir: "生成图/萌宠"
+    workbench_dir: "提示词工作台/萌宠"
+    log_file: "日志/萌宠-submit.jsonl"
+
+# 并行 subagent 数量（一般等于 styles 数量）
+parallel_subagents: 4
+
+# 验证阶段参数（跳过独立验证时均填 0）
+validation:
+  enabled: false
+  per_style_count: 0
+  max_rounds: 0
+
+# 单张失败重试次数
+retry_per_image: 2
